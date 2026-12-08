@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDL Vocab Revision - Cybercrime</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            width: 320px;
+            height: 200px;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .word {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .meaning {
+            font-size: 18px;
+            color: #666;
+            display: none; /* 默认隐藏中文，点击显示 */
+        }
+        .btn-container {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+        button:hover {
+            background: #45a049;
+        }
+        button.pronounce {
+            background: #2196F3;
+            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+        }
+        button.pronounce:hover {
+            background: #1e88e5;
+        }
+        .hint {
+            margin-top: 20px;
+            color: #888;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 单词卡片 -->
+    <div class="card" id="card" onclick="toggleMeaning()">
+        <div class="word" id="word">Loading...</div>
+        <div class="meaning" id="meaning">点击卡片查看中文</div>
+    </div>
+
+    <!-- 按钮区 -->
+    <div class="btn-container">
+        <button class="pronounce" onclick="speakWord()">🔊 发音</button>
+        <button onclick="nextWord()">下一个 ➡️</button>
+    </div>
+
+    <div class="hint">点击卡片显示/隐藏中文意思</div>
+
+    <script>
+        // 🟢 这里就是你扩展词汇的地方！
+        // 格式是：{ word: "英文", meaning: "中文" }
+        // 你可以照着这个格式无限往下加。
+        const vocabList = [
+            { word: "Cybercrime", meaning: "网络犯罪" },
+            { word: "Phishing", meaning: "网络钓鱼" },
+            { word: "Malware", meaning: "恶意软件" },
+            { word: "Fraudster", meaning: "诈骗分子" },
+            { word: "Victim", meaning: "受害者" },
+            { word: "Vigilant", meaning: "警惕的" },
+            { word: "Verify", meaning: "核实/验证" },
+            { word: "Anti-virus software", meaning: "杀毒软件" },
+            { word: "Authentication", meaning: "身份验证" },
+            { word: "Identity theft", meaning: "身份盗窃" },
+            { word: "Ransomware", meaning: "勒索软件" },
+            { word: "Scam", meaning: "骗局" }
+            // 你可以在这里继续添加...
+            // { word: "英文单词", meaning: "中文翻译" },
+        ];
+
+        let currentIndex = 0;
+        let isMeaningVisible = false;
+
+        const wordEl = document.getElementById('word');
+        const meaningEl = document.getElementById('meaning');
+
+        // 初始化显示第一个词
+        function loadWord() {
+            wordEl.textContent = vocabList[currentIndex].word;
+            meaningEl.textContent = vocabList[currentIndex].meaning;
+            meaningEl.style.display = 'none';
+            isMeaningVisible = false;
+        }
+
+        // 切换显示中文
+        function toggleMeaning() {
+            if (isMeaningVisible) {
+                meaningEl.style.display = 'none';
+            } else {
+                meaningEl.style.display = 'block';
+            }
+            isMeaningVisible = !isMeaningVisible;
+        }
+
+        // 朗读发音
+        function speakWord() {
+            const word = vocabList[currentIndex].word;
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'en-US'; // 设置英语发音
+                utterance.rate = 0.9; // 稍微放慢语速
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("抱歉，你的浏览器不支持发音功能，请使用 Chrome 或 Edge。");
+            }
+        }
+
+        // 下一个单词
+        function nextWord() {
+            currentIndex++;
+            // 如果到了最后一个，就回到第一个
+            if (currentIndex >= vocabList.length) {
+                currentIndex = 0;
+            }
+            loadWord();
+        }
+
+        // 启动
+        loadWord();
+    </script>
+</body>
+</html>
